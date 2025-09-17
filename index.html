@@ -1,0 +1,444 @@
+- **Background image**  
+- **Navigation bar**  
+- **Video option**  
+- **Text descriptions**  
+- **Buttons**  
+- **Multiple sections** (Home, Rooms, Booking, About, Contact)  
+- **Headers & footers**  
+- **Input fields**  
+- **Mobile responsive design**  
+- …and more!
+
+Copy this code into a `.html` file and open in your browser. 🌟
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pearl Hotel - Hotel Management</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    /* Reset */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(120deg, rgba(25,45,66, 0.88), rgba(68,163,184, 0.78)), 
+        url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1350&q=80') center/cover no-repeat fixed;
+      color: #fff;
+      min-height: 100vh;
+    }
+    header {
+      width: 100%;
+      background: rgba(25, 45, 66, 0.90);
+      padding: 16px 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+    }
+    .container { width: 90%; max-width: 1200px; margin: 0 auto; }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 2rem;
+      letter-spacing: 2px;
+      color: #4cade7;
+      font-weight: bold;
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+    }
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 1.05rem;
+      border-bottom: 2px solid transparent;
+      transition: border-bottom 0.2s;
+      padding-bottom: 2px;
+    }
+    .nav-links a:hover {
+      border-bottom: 2px solid #41b2e3;
+    }
+    .main-hero {
+      text-align: center;
+      padding: 90px 16px 60px;
+    }
+    .main-hero h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 20px;
+      text-shadow: 2px 4px 18px rgba(0,40,70,0.42);
+    }
+    .main-hero p {
+      font-size: 1.4rem;
+      margin-bottom: 40px;
+      font-weight: 300;
+      color: #e3f3fa;
+    }
+    .main-hero button {
+      padding: 14px 36px;
+      background: #41b2e3;
+      border: none;
+      border-radius: 24px;
+      color: #fff;
+      font-size: 1.2rem;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 6px 24px rgba(65,178,227,0.12);
+      transition: background 0.2s;
+    }
+    .main-hero button:hover {
+      background: #379fb7;
+    }
+    section {
+      margin: 64px 0 32px;
+      border-radius: 22px;
+      background: rgba(26,40,61,0.90);
+      padding: 40px 16px 32px;
+      box-shadow: 0 2px 32px rgba(40,160,190,0.08);
+    }
+    .section-title {
+      font-size: 2.3rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      color: #41b2e3;
+      text-align: center;
+    }
+    .rooms-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+      margin: 24px 0 0;
+    }
+    .room-card {
+      width: 320px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 2px 16px rgba(68,163,184,0.06);
+      text-align: left;
+      transition: transform 0.14s;
+    }
+    .room-card:hover { transform: translateY(-8px) scale(1.03);}
+    .room-card img {
+      width: 100%;
+      height: 155px;
+      object-fit: cover;
+    }
+    .room-card-content {
+      padding: 20px;
+    }
+    .room-title {
+      font-size: 1.25rem;
+      color: #fff;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .room-desc {
+      color: #eefaef;
+      font-size: 1rem;
+      margin-bottom: 13px;
+    }
+    .room-price {
+      color: #41b2e3;
+      font-weight: bold;
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+    .room-book-btn {
+      background: #41b2e3; border: none; color: #fff; border-radius: 18px; padding: 8px 22px; cursor: pointer; transition: background .18s;
+    }
+    .room-book-btn:hover { background: #239dc8;}
+    /* Booking form */
+    .booking-form {
+      max-width: 420px;
+      margin: 0 auto;
+      background: rgba(35,55,88,0.97);
+      padding: 30px 26px 22px;
+      border-radius: 9px;
+      box-shadow: 0 2px 18px rgba(41,160,200,0.08);
+    }
+    .booking-form label { display: block; margin-top: 16px; margin-bottom: 5px; color: #e2f6ff; font-size: 1rem; }
+    .booking-form input, .booking-form select {
+      border: 1px solid #41b2e3;
+      border-radius: 8px;
+      padding: 10px 12px;
+      width: 100%;
+      font-size: 1rem;
+      outline: none;
+      margin-bottom: 8px;
+      background: #f8fcff;
+      color: #223040;
+      transition: border-color .17s;
+    }
+    .booking-form input:focus { border-color: #19647e;}
+    .booking-form button {
+      margin-top: 16px; width: 100%;
+    }
+    /* Video section */
+    .video-section {
+      text-align: center;
+      margin: 36px auto 8px;
+      max-width: 720px;
+    }
+    .video-section video {
+      width: 90%;
+      max-width: 680px;
+      border-radius: 16px;
+      box-shadow: 0 12px 36px rgba(0,45,60,0.12);
+      margin-top: 8px;
+    }
+    /* About Section */
+    .about-content {
+      max-width: 800px;
+      color: #e3f4fd;
+      margin: 0 auto;
+      font-size: 1.15rem;
+      line-height: 1.7;
+      text-align: center;
+    }
+    /* Contact */
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 1.1rem;
+      gap: 9px;
+      margin-top: 15px;
+    }
+    .contact-details i { margin-right: 7px; color: #53beea; }
+    /* Footer */
+    footer {
+      width: 100%;
+      background: rgba(16,32,54,0.97);
+      color: #b9d5e2;
+      font-size: 0.95rem;
+      text-align: center;
+      padding: 18px 0 12px;
+      letter-spacing: .9px;
+      margin-top: 44px;
+    }
+    /* Responsive */
+    @media (max-width: 850px) {
+      .rooms-list { flex-direction: column; align-items: center; }
+      .room-card { width: 100%; max-width: 370px;}
+    }
+    @media (max-width: 620px) {
+      .main-hero h1 { font-size: 2.1rem;}
+      section { padding: 22px 4px;}
+      .container { width: 99%;}
+      header { padding: 10px 0;}
+      .rooms-list { gap: 1rem;}
+    }
+    @media (max-width: 480px) {
+      .nav-links { gap: 12px;}
+      .section-title { font-size: 1.2rem;}
+      .about-content { font-size: 1rem;}
+    }
+    /* Hamburger menu */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      margin-left: 8px;
+    }
+    .hamburger span {
+      height: 4px;
+      width: 28px;
+      background: #41b2e3;
+      margin-bottom: 5px;
+      border-radius: 8px;
+      transition: all .2s;
+    }
+    @media (max-width: 700px) {
+      .nav-links { 
+        flex-direction: column;
+        gap: 0;
+        background: rgba(25,45,60,0.94);
+        position: absolute;
+        top: 62px;
+        left: 0;
+        width: 100%;
+        display: none;
+        text-align: center;
+        z-index: 2;
+        padding-bottom: 10px;
+      }
+      .nav-links a { 
+        padding: 13px 0;
+        display: block;
+        font-size: 1.2rem;
+      }
+      .nav-links.open { display: flex;}
+      .hamburger { display: flex;}
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER / NAV -->
+  <header>
+    <div class="container">
+      <nav>
+        <span class="logo">Pearl Hotel</span>
+        <div class="hamburger" id="nav-menu-btn">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <div class="nav-links" id="main-nav">
+          <a href="#home">Home</a>
+          <a href="#rooms">Rooms</a>
+          <a href="#booking">Booking</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <!-- HERO SECTION -->
+  <div class="main-hero" id="home">
+    <h1>Welcome to Pearl Hotel</h1>
+    <p>Experience luxury and comfort at the heart of the city. Book a stay with us and enjoy world-class amenities,
+      elegant rooms, and exceptional service.</p>
+    <button onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">
+    </button>
+  </div>
+  <!-- ROOMS SECTION -->
+  <section id="rooms">
+    <div class="section-title">Rooms & Suites</div>
+    <div class="rooms-list">
+      <div class="room-card">
+        <img src="https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=800&q=80" alt="Deluxe Room" loading="lazy">
+        <div class="room-card-content">
+          <div class="room-title">Deluxe Room</div>
+          <div class="room-desc">Queen bed • City View • Free Breakfast • WiFi</div>
+          <div class="room-price">$120 / night</div>
+          <button class="room-book-btn" onclick="selectRoom('Deluxe Room')">Book</button>
+        </div>
+      </div>
+      <div class="room-card">
+        <img src="https://images.unsplash.com/photo-1454023492550-5696f8ff10e1?auto=format&fit=crop&w=800&q=80" alt="Executive Suite" loading="lazy">
+        <div class="room-card-content">
+          <div class="room-title">Executive Suite</div>
+          <div class="room-desc">King bed • Sea View • Lounge Access • WiFi</div>
+          <div class="room-price">$220 / night</div>
+          <button class="room-book-btn" onclick="selectRoom('Executive Suite')">Book</button>
+        </div>
+      </div>
+      <div class="room-card">
+        <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=800&q=80" alt="Family Room" loading="lazy">
+        <div class="room-card-content">
+          <div class="room-title">Family Room</div>
+          <div class="room-desc">2 Double beds • Garden View • Breakfast • WiFi</div>
+          <div class="room-price">$170 / night</div>
+          <button class="room-book-btn" onclick="selectRoom('Family Room')">Book</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- BOOKING SECTION -->
+  <section id="booking">
+    <div class="section-title">Book Your Stay</div>
+    <form class="booking-form" id="bookingForm" autocomplete="off">
+      <label for="roomType">Room Type</label>
+      <select id="roomType" name="roomType" required>
+        <option value="">Select Room Type</option>
+        <option value="Deluxe Room">Deluxe Room</option>
+        <option value="Executive Suite">Executive Suite</option>
+        <option value="Family Room">Family Room</option>
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name" required placeholder="Your Name">
+
+      <label for="email">Email Address</label>
+      <input type="email" id="email" name="email" required placeholder="you@email.com">
+
+      <label for="checkin">Check-in</label>
+      <input type="date" id="checkin" name="checkin" required>
+
+      <label for="checkout">Check-out</label>
+      <input type="date" id="checkout" name="checkout" required>
+
+      <button type="submit">Reserve Now</button>
+      <div style="min-height: 28px; text-align:center; margin-top:10px;" id="bookingMessage"></div>
+    </form>
+  </section>
+  <!-- VIDEO SECTION -->
+  <section id="hotel-video" class="video-section">
+    <div class="section-title" style="margin-bottom:8px;">Tour Our Hotel</div>
+      Book Now
+    <video controls poster="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80">
+      <source src="https://cdn.pixabay.com/video/2023/03/07/156158-811084246_large.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+    <div style="margin-top:14px;color:#cae6f7;">Step inside with a virtual tour 📽️</div>
+  </section>
+  <!-- ABOUT SECTION -->
+  <section id="about">
+    <div class="section-title">About Pearl Hotel</div>
+    <div class="about-content">
+      Welcome to Pearl Hotel, your luxury home-away-from-home in the heart of the city. 
+      <br><br>
+      With over 15 years in hospitality, our beautifully modern hotel combines comfort, style, and convenience for both business and leisure travelers.
+      <br><br>
+      🌙 <b>Features:</b> Rooftop restaurant, infinity pool, business lounge, free WiFi, wellness spa, 24/7 room service.
+      <br>
+      🏆 <b>Awards:</b> Traveler’s Choice 2023 | 5-Star Eco-Friendly Hotel | Top Customer Service
+    </div>
+  </section>
+  <!-- CONTACT SECTION -->
+  <section id="contact">
+    <div class="section-title">Contact Us</div>
+    <div class="contact-details">
+      <div><i>📞</i>+1 (555) 123-4567</div>
+      <div><i>📧</i>contact@pearlhotel.com</div>
+      <div><i>📍</i>789 Ocean Drive, San Ville, CA</div>
+      <div><i>🌐</i><a href="#" style="color:#41b2e3; text-decoration:underline;">Visit Our Website</a></div>
+    </div>
+  </section>
+  <!-- FOOTER -->
+  <footer>
+    &copy; <span id="currYear"></span> Pearl Hotel. All rights reserved. Designed by PearAI 🍐
+  </footer>
+  <!-- JavaScript -->
+  <script>
+    // Hamburger for mobile nav
+    const navBtn = document.getElementById('nav-menu-btn');
+    const navLinks = document.getElementById('main-nav');
+    navBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+    window.addEventListener('click', (e) => {
+      if (!navLinks.contains(e.target) && !navBtn.contains(e.target)) {
+        navLinks.classList.remove('open');
+      }
+    });
+    // Room selection auto-fills Booking form
+    function selectRoom(roomType) {
+      document.getElementById('roomType').value = roomType;
+      document.getElementById('booking').scrollIntoView({behavior:'smooth'});
+      setTimeout(()=>document.getElementById('name').focus(),550);
+    }
+    // Booking Form Handling
+    const form = document.getElementById('bookingForm');
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      // auth check for checkout/checkin dates
+      const checkin = new Date(document.getElementById('checkin').value);
+      const checkout = new Date(document.getElementById('checkout').value);
+      const msg = document.getElementById('bookingMessage');
+      msg.style.color = '#ffdc91';
+      if (checkout <= checkin) {
+        msg.textContent = "Check-out must be after check-in!"; return;
+      }
+      msg.textContent = 'Submitting reservation...';
+      setTimeout(()=>{
+        msg.style.color = '#37dd8e';
+        msg.innerHTML = 'Thank you! Your reservation is received.<br>We will contact you by email soon.';
+        form.reset();
+      }, 950);
+    });
+    // Year
+    document.getElementById('currYear').textContent = (new Date()).getFullYear();
+  </script>
